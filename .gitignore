@@ -1,6 +1,53 @@
-node_modules
-dist
-.DS_Store
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
 server/public
+.vite/
+*.tsbuildinfo
 vite.config.ts.*
 *.tar.gz
+coverage/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Secrets / credentials
+*.pem
+*.key
+*.p12
+*truststore*
+credentials*.json
+service-account*.json
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Vercel / Replit local state
+.vercel/
+.config/
+.cache/
+.upm/
+.local/
+generated-icon.png
+
+# Drizzle output (template leftover)
+migrations/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.iml
