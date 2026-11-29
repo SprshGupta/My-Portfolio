@@ -65,7 +65,7 @@ export const resumeData = {
       description:
         "Fine-tuned small language models with LoRA and PEFT, and explored knowledge distillation from larger LLMs to cut production GPU requirements while keeping inference cost-efficient and scalable.",
       stack: ["LoRA", "PEFT", "Distillation", "vLLM"],
-      links: [{ label: "SLM fine-tuning code", href: "https://github.com/SprshGupta/SLM_DEV" }],
+      links: [{ label: "LLM fine-tuning code", href: "https://github.com/SprshGupta/llm-finetuning" }],
     },
     {
       title: "Multilingual speech synthesis and zero-shot voice cloning",
