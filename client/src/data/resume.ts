@@ -1,92 +1,99 @@
 export const resumeData = {
   personal: {
     name: "Sparsh Gupta",
+    firstName: "Sparsh",
+    lastName: "Gupta",
     role: "Data Scientist",
-    tagline: "Building Intelligent Systems with NLP & Generative AI",
+    roles: ["AI agents", "RAG systems", "voice AI", "fine-tuned LLMs"],
+    about: [
+      "I'm a Data Scientist in Gurugram working across Generative AI, Agentic AI and Machine Learning. I like taking an idea from a notebook all the way to something real people use every day.",
+      "Day to day that means building LLM agents and RAG systems, fine-tuning language and speech models, and serving large models efficiently, like a 70B LLM on H200 GPUs. One of my favourite projects so far has been real-time voice agents that answer actual phone calls.",
+    ],
+    stats: [
+      { value: 500, suffix: "+", label: "concurrent calls handled" },
+      { value: 20000, suffix: "+", label: "AI conversations every day" },
+      { value: 600, suffix: " ms", label: "caller stops → agent replies" },
+      { value: 70, suffix: "B", label: "parameter LLM served on H200" },
+    ],
+    headline: "I build voice agents that pick up the phone.",
+    intro:
+      "Data Scientist at Whilter.AI. I build real-time voice AI for two major airlines, covering streaming ASR → LLM → TTS with function calling, from the model side down to the infrastructure.",
+    scale:
+      "In production these agents handle 500+ concurrent calls and 20,000+ conversations a day, at about 600 ms from the caller finishing to the agent replying.",
     location: "Gurugram, India",
     email: "sparsh2580@gmail.com",
-    phone: "+91 7007998199",
     social: {
-      github: "https://github.com/sparshgupta", // Placeholder
-      linkedin: "https://linkedin.com/in/sparshgupta", // Placeholder
-      portfolio: "#"
-    }
+      github: "https://github.com/SprshGupta",
+      linkedin: "http://linkedin.com/in/sparsh-gupta-a0bb5b231",
+    },
   },
-  about: "I am a Data Scientist specializing in Natural Language Processing (NLP), Deep Learning, and Generative AI. With a strong foundation in Computer Science and hands-on experience in building scalable AI pipelines, I focus on creating autonomous agents and fine-tuning LLMs to solve real-world problems.",
+
   experience: [
     {
       company: "Whilter.AI",
       role: "Data Scientist",
-      period: "July 2024 - Present",
-      description: "Engineered scalable data pipelines and fine-tuned machine learning models for text-to-speech conversion. Architected cloud-native solutions on AWS and GCP.",
-      achievements: [
-        "Improved processing efficiency by 30% through model optimization.",
-        "Enhanced synthesized speech quality by 40% via specialized dataset retraining.",
-        "Reduced deployment time by 25% using cloud-native solutions.",
-        "Pioneered a production-ready conversational Voice AI ecosystem for airlines."
-      ]
-    }
+      location: "Gurugram, India",
+      period: "July 2024 – Present",
+      highlights: [
+        "Architected and deployed multilingual Voice AI systems for two major airlines, supporting 500+ concurrent calls and 20,000+ daily conversations with approximately 600 ms end-to-end latency.",
+        "Fine-tuned multilingual STT and TTS models and engineered real-time conversational AI pipelines integrating VAD, LLMs, tool calling and telephony systems.",
+        "Deployed and optimized a 70B open-source LLM on NVIDIA H200 GPUs using vLLM, focusing on inference throughput, GPU memory utilization and scalable model serving.",
+        "Developed enterprise-grade RAG, Agentic AI and Vision-Language Model (VLM) solutions for document analysis, contextual knowledge retrieval and conversational workflows across Microsoft Teams and WhatsApp.",
+        "Developed AI-powered hyper-personalization and dynamic creative generation for a leading insurance marketplace, enabling automated customer-specific marketing communications.",
+        "Engineered enterprise finance automation for forecasting, reconciliation and incentive calculations, with programmatic evaluation, randomized testing and deterministic validation.",
+      ],
+    },
   ],
-  education: [
-    {
-      degree: "B.Tech in Computer Science and Engineering",
-      institution: "Galgotias University",
-      year: "2021–2025",
-      score: "CGPA: 8.57/10.0"
-    },
-    {
-      degree: "Senior Secondary Education (Science)",
-      institution: "Ryan International School",
-      year: "2020–2021",
-      score: "81%"
-    }
-  ],
-  skills: [
-    { 
-      category: "Languages", 
-      items: ["Python", "Java", "SQL", "HTML/CSS", "C", "C++"] 
-    },
-    { 
-      category: "Data Science & ML", 
-      items: ["NLP", "Deep Learning", "Computer Vision", "Generative AI", "Model Fine-Tuning", "Clustering", "Feature Engineering", "Data Pipelines", "Statistical Analysis", "Hypothesis Testing", "Agentic AI", "LLMs"] 
-    },
-    { 
-      category: "Data Analysis", 
-      items: ["NumPy", "Pandas", "Matplotlib", "Seaborn", "Plotly", "Cufflinks", "Manim", "Excel", "Jupyter", "Power BI", "Statistics", "Mathematics"] 
-    },
-    { 
-      category: "AI Frameworks", 
-      items: ["LangChain", "LangGraph", "Pipecat", "Livekit", "Text-to-Speech", "RAG", "Autonomous Agents"] 
-    },
-    { 
-      category: "ML Libraries & Tools", 
-      items: ["Scikit-learn", "TensorFlow", "PyTorch", "OpenCV", "Flask", "FastAPI", "HuggingFace", "Transformers", "MLflow", "Pinecone", "FAISS", "Whisper", "BERT", "Git", "GitHub", "Docker", "Linux", "Azure", "AWS", "GCP"] 
-    }
-  ],
+
   projects: [
     {
-      title: "AI-Powered Virtual Assistant for Airlines",
-      description: "Designed and deployed an AI-powered voice bot for airline operations, building end-to-end pipelines for model hosting, agent development, and productionization. Implemented tool-call integrations for airline-specific queries and low-latency real-time transcription. Fine-tuned TTS and LLM models and adapted Whisper-based STT for language-specific accuracy. Optimized system latency to 600 ms, improving responsiveness, fault tolerance, observability, monitoring, and CI/CD-driven automated deployments across multilingual production environments and reduced call-handling errors while improving user satisfaction.",
-      tech: ["Whisper", "LLMs", "TTS", "Python"],
-      metrics: "600ms latency, reduced call-handling errors"
+      title: "Real-time conversational AI for airline operations",
+      description:
+        "A multilingual voice platform integrating VAD, STT, LLMs, TTS and enterprise APIs. Semantic turn detection, interruption handling, DTMF, noise suppression and real-time telephony integrations for low-latency calls at scale.",
+      stack: ["Pipecat", "LiveKit", "Genesys", "Ultravox", "Azure TTS"],
+      links: [],
     },
     {
-      title: "Professional Network Profile Analysis System",
-      description: "Developed a Python-based data extraction and analysis tool for LinkedIn and Twitter profiles with 98% accuracy rate. Leveraged LangChain framework for advanced semantic information processing and integrated Pinecone vector database for high-performance similarity-based profile search and retrieval, enabling sub-second query response times.",
-      tech: ["LangChain", "Pinecone", "Python"],
-      metrics: "98% accuracy, sub-second query response"
+      title: "Multimodal document intelligence and agentic RAG",
+      description:
+        "An end-to-end multimodal RAG system using Vision-Language Models for document understanding, semantic extraction and visual reasoning. Hybrid retrieval combines BM25 and dense vectors, with agentic orchestration, dynamic tool calling and grounded answers.",
+      stack: ["VLMs", "BM25 + dense retrieval", "LangGraph", "FastAPI"],
+      links: [],
     },
     {
-      title: "Advanced Text-to-Speech Model Fine-Tuning",
-      description: "Developed a state-of-the-art transformer-based TTS model trained on 100+ hours of curated speech data to achieve zero-shot voice synthesis capabilities. Implemented an end-to-end training and optimization pipeline encompassing audio preprocessing, model architecture customization, and inference optimization with very low latency with in 100 ms, resulting in significantly enhanced voice naturalness and multilingual capabilities.",
-      tech: ["Transformers", "PyTorch", "Audio Processing"],
-      metrics: "100ms latency, high voice naturalness"
+      title: "Domain-specific SLM fine-tuning and inference",
+      description:
+        "Fine-tuned small language models with LoRA and PEFT, and explored knowledge distillation from larger LLMs to cut production GPU requirements while keeping inference cost-efficient and scalable.",
+      stack: ["LoRA", "PEFT", "Distillation", "vLLM"],
+      links: [{ label: "SLM fine-tuning code", href: "https://github.com/SprshGupta/SLM_DEV" }],
     },
     {
-      title: "AI-Driven Hyper-Personalized Engine",
-      description: "Architected an AI-powered dynamic template and message generation system for hyper-personalized insurance renewal communications, improving customer response rates by 28%. Implemented automated image processing algorithms to overlay customer-specific data on branded creative templates, enhancing brand recall metrics and driving measurable increases in customer engagement.",
-      tech: ["Image Processing", "AI", "Python"],
-      metrics: "28% increase in customer response rates"
-    }
-  ]
+      title: "Multilingual speech synthesis and zero-shot voice cloning",
+      description:
+        "Fine-tuned XTTS on 100+ hours of curated multilingual speech, with pipelines for audio preprocessing, speaker conditioning, training and evaluation. Tuned streaming inference, pronunciation consistency and generation latency.",
+      stack: ["XTTS v2", "F5-TTS", "Fish Speech", "PyTorch"],
+      links: [
+        { label: "XTTS fine-tuning", href: "https://github.com/SprshGupta/XTTS_Finetuning" },
+        { label: "Fish Speech Hindi LoRA", href: "https://github.com/SprshGupta/Fish_Speech" },
+      ],
+    },
+  ],
+
+  skills: [
+    { category: "Generative and agentic AI", items: ["LLMs", "SLMs", "VLMs", "RAG", "Agent orchestration", "Tool calling", "Prompt engineering", "LangChain", "LangGraph"] },
+    { category: "Fine-tuning and optimization", items: ["PEFT", "LoRA", "QLoRA", "Knowledge distillation", "Quantization"] },
+    { category: "Machine learning", items: ["Supervised and unsupervised learning", "Reinforcement learning", "NLP", "Computer vision", "Recommender systems", "Feature engineering", "XGBoost", "LightGBM"] },
+    { category: "Voice and conversational AI", items: ["Speech-to-Text", "Text-to-Speech", "Voice Activity Detection", "Whisper", "Voice cloning", "Pipecat", "LiveKit"] },
+    { category: "Frameworks", items: ["PyTorch", "TensorFlow", "scikit-learn", "Hugging Face Transformers", "OpenCV"] },
+    { category: "Data", items: ["Python", "SQL", "Pandas", "NumPy", "PySpark", "Matplotlib", "Seaborn"] },
+    { category: "Retrieval and storage", items: ["PostgreSQL", "MongoDB", "Redis", "Pinecone", "FAISS", "BM25", "Hybrid search"] },
+    { category: "MLOps and cloud", items: ["vLLM", "ONNX Runtime", "Docker", "Linux", "Git", "FastAPI", "MLflow", "CI/CD", "AWS (EC2, S3, SageMaker)", "Azure", "Azure AI Foundry"] },
+  ],
+
+  education: {
+    degree: "B.Tech in Computer Science and Engineering",
+    institution: "Galgotias University",
+    period: "2021 – 2025",
+    score: "CGPA 8.57 / 10",
+  },
 };

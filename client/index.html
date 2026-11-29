@@ -2,19 +2,38 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sparsh Gupta | Data Scientist, Voice AI</title>
+    <meta name="description" content="Sparsh Gupta builds real-time voice AI agents, fine-tunes speech and language models, and ships agentic RAG systems. Data Scientist at Whilter.AI." />
+    <meta name="theme-color" content="#f8fbfe" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0c10" media="(prefers-color-scheme: dark)" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (dark) document.documentElement.classList.add("dark");
+          var q = new URLSearchParams(location.search).get("palette");
+          if (q) localStorage.setItem("palette", q);
+          var pal = q || localStorage.getItem("palette");
+          if (pal && pal !== "cobalt") document.documentElement.setAttribute("data-palette", pal);
+        } catch (e) {}
+      })();
+    </script>
 
-    <meta property="og:title" content="Sparsh Gupta | Data Scientist" />
-    <meta property="og:description" content="Data Scientist & AI Engineer specializing in NLP and Generative AI." />
+    <meta property="og:title" content="Sparsh Gupta | Data Scientist, Voice AI" />
+    <meta property="og:description" content="I build voice agents that pick up the phone: streaming ASR, LLM and TTS with function calling, in production for two major airlines." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sparsh Gupta" />
-    <meta name="twitter:description" content="Portfolio of Sparsh Gupta - Data Scientist" />
+    <meta name="twitter:title" content="Sparsh Gupta | Data Scientist, Voice AI" />
+    <meta name="twitter:description" content="Real-time voice AI, speech model fine-tuning and agentic RAG." />
 
-    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bricolage+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   </head>
   <body>
     <div id="root"></div>

@@ -1,65 +1,79 @@
-import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { Github, Linkedin } from "lucide-react";
+import { resumeData } from "@/data/resume";
+import ThemeToggle from "./ThemeToggle";
+import Logo from "./Logo";
 
-const navItems = [
-  { name: "About", href: "#about" },
-  { name: "Work", href: "#experience" },
-  { name: "Projects", href: "#projects" },
+const links = [
+  { name: "About", id: "about" },
+  { name: "Work", id: "work" },
+  { name: "Projects", id: "projects" },
+  { name: "Skills", id: "skills" },
 ];
 
 export default function Navbar() {
+  const reduce = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-  };
-
   return (
-    <nav className={`fixed top-12 left-0 right-0 z-50 flex justify-center transition-all duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] ${scrolled ? "top-6" : "top-12"}`}>
-      <motion.div 
-        initial={{ y: -100, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 1.2, ease: [0.23, 1, 0.32, 1] }}
-        className="nav-pill"
-      >
-        <div className="flex items-center gap-1">
-          <a 
-            href="#" 
-            onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
-            className="px-8 py-4 text-[10px] font-black tracking-[0.4em] hover:text-zinc-300 transition-colors uppercase"
-          >
-            SPARSH<span className="text-zinc-200">.</span>
-          </a>
-          
-          <div className="h-6 w-px bg-zinc-100 mx-3"></div>
-
-          {navItems.map((item) => (
+    <motion.header
+      initial={reduce ? false : { y: -30, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
+        scrolled ? "border-b border-white/10 bg-[var(--hero)]/85 backdrop-blur-md" : "border-b border-transparent"
+      }`}
+    >
+      <nav aria-label="Main" className="wrap flex h-[4.5rem] items-center justify-between text-[var(--hero-fg)]">
+        <a href="#top" className="group flex items-center gap-2.5 whitespace-nowrap font-display text-[1.3rem] font-bold tracking-[-0.03em] sm:text-[1.45rem]" aria-label="Sparsh Gupta, back to top">
+          <Logo className="h-8 w-8 transition-transform duration-300 group-hover:rotate-[-6deg] group-hover:scale-105" />
+          Sparsh Gupta
+        </a>
+        <ul className="hidden items-center gap-9 lg:flex">
+          {links.map((l) => (
+            <li key={l.id}>
+              <a href={`#${l.id}`} className="mono-label text-[var(--hero-fg)]/80 transition-colors hover:text-white">
+                {l.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="flex items-center gap-2">
+          {[
+            { href: resumeData.personal.social.github, label: "GitHub", Icon: Github },
+            { href: resumeData.personal.social.linkedin, label: "LinkedIn", Icon: Linkedin },
+          ].map(({ href, label, Icon }) => (
             <a
-              key={item.name}
-              href={item.href}
-              onClick={(e) => scrollToSection(e, item.href)}
-              className="px-8 py-4 text-[10px] font-black uppercase tracking-[0.2em] rounded-full hover:bg-zinc-50 transition-all text-zinc-400 hover:text-black"
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={label}
+              title={label}
+              className="hidden h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[var(--hero-fg)] transition-colors hover:bg-white/10 sm:flex"
             >
-              {item.name}
+              <Icon className="h-[1.05rem] w-[1.05rem]" />
             </a>
           ))}
-          
           <a
             href="#contact"
-            onClick={(e) => scrollToSection(e, "#contact")}
-            className="px-10 py-4 text-[10px] font-black uppercase tracking-[0.2em] bg-black text-white rounded-full transition-all hover:scale-105 active:scale-95 shadow-2xl shadow-black/20 ml-2"
+            className="mono-label rounded-full bg-[var(--hero-fg)] px-4 py-2.5 text-[var(--hero)] transition-transform hover:scale-[1.03] active:scale-95"
           >
             Contact
           </a>
+          <div className="text-[var(--hero-fg)] [&_button]:text-[var(--hero-fg)]/80 [&_button:hover]:bg-white/10 [&_button:hover]:text-white">
+            <ThemeToggle />
+          </div>
         </div>
-      </motion.div>
-    </nav>
+      </nav>
+    </motion.header>
   );
 }

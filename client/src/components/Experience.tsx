@@ -1,47 +1,47 @@
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { resumeData } from "@/data/resume";
+import { Reveal } from "./fx";
+import SectionHead from "./SectionHead";
 
 export default function Experience() {
-  return (
-    <section id="experience" className="section-padding bg-white">
-      <div className="container-wide">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1, ease: [0.23, 1, 0.32, 1] }}
-        >
-          <h2 className="text-xs font-mono uppercase tracking-[0.4em] text-blue-600 mb-20 font-black">03 // Experience</h2>
+  const job = resumeData.experience[0];
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 75%", "end 60%"] });
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
 
-          <div className="space-y-24">
-            {resumeData.experience.map((job, index) => (
-              <div key={index} className="grid md:grid-cols-12 gap-8 md:gap-16 group">
-                <div className="md:col-span-4">
-                  <div className="text-zinc-400 font-mono text-[10px] uppercase tracking-[0.3em] font-black mb-3 group-hover:text-blue-600 transition-colors">{job.period}</div>
-                  <div className="text-2xl md:text-3xl font-black tracking-tighter text-zinc-900 group-hover:translate-x-2 transition-transform duration-700">{job.company}</div>
-                </div>
-                <div className="md:col-span-8">
-                  <h3 className="text-3xl md:text-4xl font-display font-black mb-6 tracking-tighter text-zinc-900 leading-none">{job.role}</h3>
-                  <p className="text-xl text-zinc-500 leading-snug mb-10 font-medium border-l-2 border-zinc-300 pl-6 group-hover:border-blue-500 transition-colors duration-700">
-                    {job.description}
-                  </p>
-                  <div className="grid grid-cols-1 gap-4">
-                    {job.achievements.map((a, i) => (
-                      <motion.div 
-                        key={i} 
-                        whileHover={{ x: 10 }}
-                        className="flex items-start gap-6 p-8 bg-[#fafafa] rounded-[2rem] border border-zinc-200/50 hover:border-blue-200 hover:shadow-md hover:shadow-blue-500/5 transition-all duration-500"
-                      >
-                        <span className="text-blue-300 font-mono font-black text-xl leading-none">0{i+1}</span>
-                        <span className="text-base font-bold text-zinc-600 leading-snug">{a}</span>
-                      </motion.div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
+  return (
+    <section id="work" className="band-dark relative overflow-hidden border-y border-transparent py-24 dark:border-white/[0.06] md:py-32">
+      <div className="halftone pointer-events-none absolute inset-0 opacity-40" aria-hidden />
+      <div className="pointer-events-none absolute -right-40 top-20 h-[30rem] w-[30rem] rounded-full bg-[var(--a1)]/20 blur-[110px]" aria-hidden />
+      <div className="wrap relative">
+        <SectionHead label="Where I've worked" title="My journey so far." light />
+
+        <div className="mt-14 grid gap-10 lg:grid-cols-[19rem_1fr]">
+          <Reveal className="self-start lg:sticky lg:top-28">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-7">
+              <p className="mono-label text-[var(--a2-soft)]">{job.period}</p>
+              <h3 className="mt-4 font-display text-3xl font-semibold tracking-tight text-white">{job.company}</h3>
+              <p className="mt-1 text-lg text-[var(--hero-fg)]/85">{job.role}</p>
+              <p className="mt-1 text-[var(--hero-fg)]/55">{job.location}</p>
+            </div>
+          </Reveal>
+
+          <div ref={ref} className="relative pl-9">
+            <div className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px bg-white/15" aria-hidden />
+            <motion.div className="absolute left-[7px] top-2 h-[calc(100%-1rem)] w-px origin-top bg-[var(--hero-fg)]" style={{ scaleY: fill }} aria-hidden />
+            <ul className="space-y-8">
+              {job.highlights.map((h, i) => (
+                <li key={h} className="relative">
+                  <span className="absolute -left-9 top-1.5 h-[15px] w-[15px] rounded-full border border-[var(--hero-fg)]/60 bg-[var(--hero)]" aria-hidden />
+                  <Reveal delay={i * 0.04} y={16}>
+                    <p className="max-w-2xl text-[1.08rem] leading-relaxed text-[var(--hero-fg)]/85">{h}</p>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

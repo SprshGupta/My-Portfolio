@@ -1,63 +1,89 @@
-import { motion } from "framer-motion";
+import { ArrowUpRight, Lock } from "lucide-react";
 import { resumeData } from "@/data/resume";
-import { ArrowUpRight } from "lucide-react";
+import { Reveal, TiltCard } from "./fx";
+import SectionHead from "./SectionHead";
+
+/** Tactile cover art per project, built from CSS (no stock images). */
+function Cover({ i }: { i: number }) {
+  if (i === 0)
+    return (
+      <div className="relative h-full bg-gradient-to-br from-[var(--a1)] to-[var(--a1-soft)]">
+        <div className="clay absolute left-1/2 top-1/2 flex h-16 w-40 -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-[3px] rounded-xl">
+          {[30, 55, 80, 50, 95, 65, 40, 75, 55, 35, 60].map((h, k) => (
+            <span key={k} className="clay-bar eq-bar w-1.5 rounded-sm" style={{ height: `${h * 0.7}%`, animationDelay: `${k * 0.08}s` }} />
+          ))}
+        </div>
+      </div>
+    );
+  if (i === 1)
+    return (
+      <div className="band-dark relative h-full">
+        <div className="halftone absolute inset-0 opacity-70" />
+        {[0, 1, 2].map((k) => (
+          <div
+            key={k}
+            className="absolute left-1/2 top-1/2 h-24 w-[4.5rem] rounded-md border border-white/20 bg-[var(--hero-fg)] shadow-2xl"
+            style={{ transform: `translate(calc(-50% + ${(k - 1) * 34}px), calc(-50% + ${Math.abs(k - 1) * 10}px)) rotate(${(k - 1) * 9}deg)` }}
+          >
+            <div className="m-2.5 space-y-1">
+              {[80, 60, 90, 45, 70].map((w, n) => <div key={n} className="h-1 rounded bg-[var(--hero)]/20" style={{ width: `${w}%` }} />)}
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  if (i === 2)
+    return (
+      <div className="relative h-full bg-gradient-to-br from-[#e9e3d6] to-[#cfc6b2]">
+        <div className="absolute inset-0 grid grid-cols-8 place-items-center gap-1.5 p-5">
+          {Array.from({ length: 32 }).map((_, k) => (
+            <span key={k} className="eq-bar h-2 w-2 rounded-full bg-[var(--a1)]" style={{ opacity: 0.25 + ((k * 37) % 70) / 100, animationDelay: `${(k % 8) * 0.1}s` }} />
+          ))}
+        </div>
+      </div>
+    );
+  return (
+    <div className="band-dark relative h-full">
+      <div className="halftone absolute inset-0 opacity-60" />
+      <div className="metal absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 animate-[spin_24s_linear_infinite] rounded-full" />
+      <div className="absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-[var(--a2)]/40 blur-2xl" />
+    </div>
+  );
+}
 
 export default function Projects() {
   return (
-    <section id="projects" className="section-padding bg-[#fafafa]">
-      <div className="container-wide">
-        <motion.div
-          initial={{ opacity: 0, y: 100 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1.2, ease: [0.23, 1, 0.32, 1] }}
-        >
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-24 gap-12">
-            <div className="max-w-3xl">
-              <h2 className="text-xs font-mono uppercase tracking-[0.5em] text-blue-600 mb-8 font-black">02 // Journey</h2>
-              <h3 className="text-6xl md:text-8xl font-display font-black tracking-tighter text-zinc-900 leading-[0.9]">Selected <br/> Works</h3>
-            </div>
-            <p className="text-zinc-500 text-2xl max-w-sm font-bold leading-snug tracking-tighter pb-4">Pioneering the next generation of AI products.</p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {resumeData.projects.map((project, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1, delay: index * 0.1, ease: [0.23, 1, 0.32, 1] }}
-                className="bg-white rounded-[3.5rem] p-10 md:p-12 border border-zinc-200/50 flex flex-col h-full group transition-all duration-700 hover:shadow-xl hover:shadow-blue-500/10 hover:border-blue-500/30 hover:-translate-y-4"
-              >
-                <div className="flex justify-between items-start mb-16">
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((t) => (
-                      <span key={t} className="px-4 py-2 bg-[#fafafa] border border-zinc-200 rounded-full text-[10px] font-mono font-black uppercase tracking-[0.2em] text-zinc-600 shadow-sm">{t}</span>
-                    ))}
-                  </div>
-                  <div className="w-16 h-16 bg-[#fafafa] rounded-full flex items-center justify-center shadow-sm border border-zinc-200 transition-all duration-700 group-hover:bg-blue-600 group-hover:border-blue-600 group-hover:text-white group-hover:rotate-45">
-                    <ArrowUpRight className="w-6 h-6" />
-                  </div>
+    <section id="projects" className="wrap py-24 md:py-32">
+      <SectionHead label="My projects" title="Things I've built." />
+      <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+        {resumeData.projects.map((p, i) => (
+          <Reveal key={p.title} delay={i * 0.07} className="h-full">
+            <TiltCard className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface">
+              <div className="h-32 overflow-hidden" aria-hidden>
+                <Cover i={i} />
+              </div>
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="font-display text-[1.15rem] font-semibold leading-snug tracking-[-0.02em]">{p.title}</h3>
+                <p className="mt-2 line-clamp-4 flex-1 text-[0.9rem] leading-relaxed text-muted">{p.description}</p>
+                <p className="mono-label mt-4 text-[0.68rem] leading-relaxed text-fg/60">{p.stack.join(" / ")}</p>
+                <div className="mt-4 flex flex-col gap-1.5 border-t border-line pt-4 text-[0.88rem]">
+                  {p.links.length > 0 ? (
+                    p.links.map((l) => (
+                      <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1 font-medium text-[var(--a1)] dark:text-[var(--a1-soft)]">
+                        {l.label}
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+                      </a>
+                    ))
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 text-muted">
+                      <Lock className="h-3.5 w-3.5" aria-hidden /> Client work, code is private
+                    </span>
+                  )}
                 </div>
-
-                <h3 className="text-3xl md:text-4xl font-display font-black mb-6 tracking-tighter text-zinc-900 leading-none group-hover:text-blue-600 transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-base md:text-lg text-zinc-500 leading-relaxed mb-12 flex-grow font-medium tracking-tight">
-                  {project.description}
-                </p>
-
-                {project.metrics && (
-                   <div className="mt-auto pt-8 border-t border-zinc-100 flex items-center gap-4">
-                      <div className="w-2.5 h-2.5 rounded-full bg-cyan-500 animate-pulse"></div>
-                      <span className="text-xs font-mono font-black text-zinc-800 uppercase tracking-[0.2em]">{project.metrics}</span>
-                   </div>
-                )}
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+              </div>
+            </TiltCard>
+          </Reveal>
+        ))}
       </div>
     </section>
   );

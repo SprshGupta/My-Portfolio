@@ -1,45 +1,90 @@
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { GraduationCap, MapPin, Sparkles } from "lucide-react";
 import { resumeData } from "@/data/resume";
+import { Reveal, TiltCard } from "./fx";
+import SectionHead from "./SectionHead";
+
+/** Shows /me.jpg if it exists in client/public, otherwise a styled monogram. */
+function Portrait() {
+  const [hasPhoto, setHasPhoto] = useState(true);
+  return (
+    <TiltCard className="overflow-hidden rounded-[1.75rem] border border-line">
+      <div className="band-dark relative aspect-[4/5] w-full">
+        {hasPhoto ? (
+          <img src="/me.jpg" alt="Sparsh Gupta" className="h-full w-full object-cover" onError={() => setHasPhoto(false)} />
+        ) : (
+          <>
+            <div className="halftone absolute inset-0 opacity-70" />
+            <div className="absolute -bottom-16 -left-10 h-64 w-64 rounded-full bg-[var(--a1)]/50 blur-3xl" />
+            <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-[var(--a2)]/35 blur-3xl" />
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <span className="font-display text-[7rem] font-semibold leading-none tracking-[-0.06em] text-white">SG</span>
+            </div>
+          </>
+        )}
+      </div>
+    </TiltCard>
+  );
+}
 
 export default function About() {
+  const { personal, education } = resumeData;
+  const now = [
+    "Building AI agents and RAG systems at Whilter.AI",
+    "Fine-tuning and serving LLMs efficiently",
+    "Exploring multimodal and agentic AI",
+  ];
+
   return (
-    <section id="about" className="section-padding bg-white">
-      <div className="container-wide">
-        <motion.div
-          initial={{ opacity: 0, y: 100 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 1.2, ease: [0.23, 1, 0.32, 1] }}
-        >
-          <div className="grid md:grid-cols-12 gap-20 items-start">
-            <div className="md:col-span-8">
-              <h2 className="text-xs font-mono uppercase tracking-[0.5em] text-blue-600 mb-12 font-black">01 // Profile</h2>
-              <div className="text-4xl md:text-6xl font-display font-black leading-[1.1] tracking-tighter text-zinc-900 space-y-12">
-                <p>
-                  Building <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500 italic">intelligent systems</span> that scale.
-                </p>
-                <p className="text-zinc-500 font-bold text-2xl md:text-3xl leading-snug">
-                  {resumeData.about}
-                </p>
-              </div>
-            </div>
-            
-            <div className="md:col-span-4 flex flex-col gap-6 pt-16">
-              <div className="bento-card bg-[#fafafa] shadow-sm border border-zinc-200/50">
-                 <h4 className="text-xs font-mono uppercase tracking-widest text-zinc-400 mb-8 font-black">Core Stack</h4>
-                 <div className="space-y-3">
-                    {["Language Models", "Autonomous Agents", "Cloud-Native AI", "Deep Learning"].map((item) => (
-                      <div key={item} className="text-2xl font-black tracking-tighter text-zinc-800">{item}</div>
-                    ))}
-                 </div>
-              </div>
-              <div className="bento-card bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-xl shadow-blue-600/20">
-                 <h4 className="text-xs font-mono uppercase tracking-widest text-cyan-100 mb-4 font-black">Base</h4>
-                 <div className="text-3xl font-black tracking-tighter">{resumeData.personal.location}</div>
-              </div>
-            </div>
+    <section id="about" className="wrap py-24 md:py-32">
+      <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <Reveal>
+          <Portrait />
+        </Reveal>
+
+        <div>
+          <SectionHead label="About me" title="Hey, nice to meet you." />
+          <div className="mt-8 space-y-5 text-lg leading-relaxed text-fg/80">
+            {personal.about.map((p, i) => (
+              <Reveal key={i} delay={0.1 + i * 0.08}>
+                <p>{p}</p>
+              </Reveal>
+            ))}
           </div>
-        </motion.div>
+
+          <Reveal delay={0.25}>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl border border-line bg-surface p-5">
+                <p className="mono-label flex items-center gap-2 text-muted">
+                  <Sparkles className="h-4 w-4" aria-hidden /> Right now
+                </p>
+                <ul className="mt-3 space-y-2 text-[0.98rem]">
+                  {now.map((n) => (
+                    <li key={n} className="flex gap-2">
+                      <span className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--a2)]" aria-hidden />
+                      {n}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="space-y-4">
+                <div className="rounded-2xl border border-line bg-surface p-5">
+                  <p className="mono-label flex items-center gap-2 text-muted">
+                    <GraduationCap className="h-4 w-4" aria-hidden /> Education
+                  </p>
+                  <p className="mt-2 font-medium">{education.institution}</p>
+                  <p className="text-[0.95rem] text-muted">B.Tech CSE · {education.period} · {education.score}</p>
+                </div>
+                <div className="rounded-2xl border border-line bg-surface p-5">
+                  <p className="mono-label flex items-center gap-2 text-muted">
+                    <MapPin className="h-4 w-4" aria-hidden /> Based in
+                  </p>
+                  <p className="mt-2 font-medium">{personal.location}</p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
