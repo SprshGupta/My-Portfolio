@@ -29,7 +29,7 @@ export default function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-        scrolled ? "border-b border-white/10 bg-[var(--hero)]/85 backdrop-blur-md" : "border-b border-transparent"
+        scrolled ? "border-b border-[var(--hero-fg)]/10 bg-[var(--hero)]/85 backdrop-blur-md" : "border-b border-transparent"
       }`}
     >
       <nav aria-label="Main" className="wrap flex h-[4.5rem] items-center justify-between text-[var(--hero-fg)]">
@@ -40,7 +40,7 @@ export default function Navbar() {
         <ul className="hidden items-center gap-9 lg:flex">
           {links.map((l) => (
             <li key={l.id}>
-              <a href={`#${l.id}`} className="mono-label text-[var(--hero-fg)]/80 transition-colors hover:text-white">
+              <a href={`#${l.id}`} className="mono-label text-[var(--hero-fg)]/80 transition-colors hover:text-[var(--hero-fg)]">
                 {l.name}
               </a>
             </li>
@@ -58,7 +58,7 @@ export default function Navbar() {
               rel="noreferrer"
               aria-label={label}
               title={label}
-              className="hidden h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[var(--hero-fg)] transition-colors hover:bg-white/10 sm:flex"
+              className="hidden h-10 w-10 items-center justify-center rounded-full border border-[var(--hero-fg)]/15 text-[var(--hero-fg)] transition-colors hover:bg-[var(--hero-fg)]/10 sm:flex"
             >
               <Icon className="h-[1.05rem] w-[1.05rem]" />
             </a>
@@ -69,7 +69,7 @@ export default function Navbar() {
           >
             Contact
           </a>
-          <div className="text-[var(--hero-fg)] [&_button]:text-[var(--hero-fg)]/80 [&_button:hover]:bg-white/10 [&_button:hover]:text-white">
+          <div className="text-[var(--hero-fg)] [&_button]:text-[var(--hero-fg)]/80 [&_button:hover]:bg-[var(--hero-fg)]/10 [&_button:hover]:text-[var(--hero-fg)]">
             <ThemeToggle />
           </div>
         </div>

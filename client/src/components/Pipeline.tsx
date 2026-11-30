@@ -142,12 +142,12 @@ export default function Pipeline() {
           </ul>
         </div>
 
-        <div className="band-dark relative flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-[1.5rem] p-7 sm:p-9">
+        <div className="band-ink relative flex min-h-[22rem] flex-col justify-between overflow-hidden rounded-[1.5rem] p-7 sm:p-9">
           <div className="halftone pointer-events-none absolute inset-0 opacity-70" aria-hidden />
           <div className="pointer-events-none absolute -bottom-24 -right-20 h-72 w-72 rounded-full bg-[var(--a1)]/40 blur-3xl" aria-hidden />
           <div className="pointer-events-none absolute -left-16 -top-20 h-56 w-56 rounded-full bg-[var(--a2)]/25 blur-3xl" aria-hidden />
           <p className="mono-label relative text-[var(--hero-fg)]/60">
-            {String(active + 1).padStart(2, "0")} / {String(STAGES.length).padStart(2, "0")}: {STAGES[active].name}
+            {STAGES[active].name}
           </p>
           <div className="relative my-8">
             <AnimatePresence mode="wait">
@@ -162,7 +162,6 @@ export default function Pipeline() {
               </motion.div>
             </AnimatePresence>
           </div>
-          <p className="mono-label relative text-[var(--hero-fg)]/60">From prototype to production</p>
         </div>
       </div>
     </section>

@@ -35,7 +35,6 @@ export default function Home() {
         Skip to content
       </a>
       {intro && <Preloader onDone={() => setReady(true)} />}
-      <div className="grain" aria-hidden />
       <Cursor />
       <ScrollProgress />
       {ready && (

@@ -6,8 +6,8 @@ export const resumeData = {
     role: "Data Scientist",
     roles: ["AI agents", "RAG systems", "voice AI", "fine-tuned LLMs"],
     about: [
-      "I'm a Data Scientist in Gurugram working across Generative AI, Agentic AI and Machine Learning. I like taking an idea from a notebook all the way to something real people use every day.",
-      "Day to day that means building LLM agents and RAG systems, fine-tuning language and speech models, and serving large models efficiently, like a 70B LLM on H200 GPUs. One of my favourite projects so far has been real-time voice agents that answer actual phone calls.",
+      "I'm a Data Scientist at Whilter.AI in Gurugram, with 2+ years of industry experience in Machine Learning, Generative AI and Voice AI.",
+      "My main work is real-time voice AI for two major airlines: agents that answer live customer calls, 500+ at a time and 20,000+ a day, replying in about 600 ms. Alongside that I fine-tune speech and language models, build RAG and document-intelligence systems, and serve a 70B LLM on NVIDIA H200 GPUs with vLLM.",
     ],
     stats: [
       { value: 500, suffix: "+", label: "concurrent calls handled" },
@@ -50,7 +50,7 @@ export const resumeData = {
       title: "Real-time conversational AI for airline operations",
       description:
         "A multilingual voice platform integrating VAD, STT, LLMs, TTS and enterprise APIs. Semantic turn detection, interruption handling, DTMF, noise suppression and real-time telephony integrations for low-latency calls at scale.",
-      stack: ["Pipecat", "LiveKit", "Genesys", "Ultravox", "Azure TTS"],
+      stack: ["Pipecat", "LiveKit", "Genesys", "Ultravox", "TTS"],
       links: [],
     },
     {

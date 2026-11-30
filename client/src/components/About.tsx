@@ -8,8 +8,8 @@ import SectionHead from "./SectionHead";
 function Portrait() {
   const [hasPhoto, setHasPhoto] = useState(true);
   return (
-    <TiltCard className="overflow-hidden rounded-[1.75rem] border border-line">
-      <div className="band-dark relative aspect-[4/5] w-full">
+    <TiltCard className="band-ink h-full overflow-hidden rounded-[1.75rem] border border-line">
+      <div className="relative aspect-[4/5] h-full w-full">
         {hasPhoto ? (
           <img src="/me.jpg" alt="Sparsh Gupta" className="h-full w-full object-cover" onError={() => setHasPhoto(false)} />
         ) : (

@@ -40,7 +40,7 @@ export default function Preloader({ onDone }: { onDone: () => void }) {
             Sparsh Gupta
           </motion.p>
           <p className="tabular mt-6 font-display text-sm font-semibold text-[var(--hero-fg)]/60">Loading… {count}%</p>
-          <div className="mt-3 h-[3px] w-48 overflow-hidden rounded-full bg-white/15">
+          <div className="mt-3 h-[3px] w-48 overflow-hidden rounded-full bg-[var(--hero-fg)]/15">
             <div className="h-full rounded-full bg-[var(--hero-fg)]" style={{ width: `${count}%` }} />
           </div>
         </motion.div>
