@@ -61,6 +61,13 @@ export const resumeData = {
       links: [],
     },
     {
+      title: "Patient acuity scoring from health records",
+      description:
+        "A two-stage machine-learning system that scores how acutely ill patients are from electronic health records. Each encounter becomes a ~987-column feature row; a label-free Stage 1 score is validated against 365-day mortality before LightGBM models sort patients into five acuity tiers, which clinicians review in a web portal.",
+      stack: ["LightGBM", "Azure ML", "FastAPI", "React"],
+      links: [],
+    },
+    {
       title: "Domain-specific SLM fine-tuning and inference",
       description:
         "Fine-tuned small language models with LoRA and PEFT, and explored knowledge distillation from larger LLMs to cut production GPU requirements while keeping inference cost-efficient and scalable.",

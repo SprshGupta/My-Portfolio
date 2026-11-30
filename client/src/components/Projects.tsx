@@ -7,9 +7,9 @@ export default function Projects() {
   return (
     <section id="projects" className="wrap py-24 md:py-32">
       <SectionHead label="My projects" title="Things I've built." />
-      <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-12 grid gap-5 md:grid-cols-2">
         {resumeData.projects.map((p, i) => (
-          <Reveal key={p.title} delay={i * 0.07} className={`h-full ${i === 0 ? "md:col-span-2 lg:col-span-3" : ""}`}>
+          <Reveal key={p.title} delay={i * 0.07} className={`h-full ${i === 0 ? "md:col-span-2" : ""}`}>
             <TiltCard className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface p-7 md:p-8">
               <div
                 aria-hidden
