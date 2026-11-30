@@ -1,4 +1,4 @@
-/** Brand mark: "sg" monogram with a small AI spark, on a dark rounded tile. */
+/** Brand mark: "sg" monogram with a small AI spark, on a dark rounded tile (dark in both themes). */
 export default function Logo({ className = "h-8 w-8" }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden>
@@ -8,7 +8,7 @@ export default function Logo({ className = "h-8 w-8" }: { className?: string }) 
           <stop offset="1" stopColor="var(--a1)" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <rect width="64" height="64" rx="16" fill="var(--hero)" />
+      <rect width="64" height="64" rx="16" fill="#131313" />
       <rect width="64" height="64" rx="16" fill="url(#logo-glow)" />
       <rect width="63" height="63" x="0.5" y="0.5" rx="15.5" fill="none" stroke="rgba(255,255,255,0.12)" />
       <text
@@ -19,7 +19,7 @@ export default function Logo({ className = "h-8 w-8" }: { className?: string }) 
         fontWeight="700"
         fontSize="31"
         letterSpacing="-1.6"
-        fill="var(--hero-fg)"
+        fill="#f2efe8"
       >
         sg
       </text>
