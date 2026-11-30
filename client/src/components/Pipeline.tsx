@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Reveal } from "./fx";
 import VoiceWaves from "./VoiceWaves";
 
@@ -10,7 +10,7 @@ const STAGES = [
   { name: "Serving at scale", note: "High-throughput inference with vLLM, including a 70B open-source LLM on NVIDIA H200 GPUs." },
   { name: "Voice AI", note: "Real-time voice agents: streaming speech-to-text, an LLM with tools and natural text-to-speech, in about 600 ms." },
 ];
-const STEP_MS = 3400;
+const STEP_MS = 2500;
 
 function Visual({ i }: { i: number }) {
   if (i === 0) {
@@ -22,7 +22,7 @@ function Visual({ i }: { i: number }) {
             key={st}
             initial={{ opacity: 0, x: -12 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: k * 0.35 }}
+            transition={{ delay: k * 0.18 }}
             className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-4 py-3 font-mono text-[0.88rem] text-[var(--hero-fg)]/90"
           >
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--a1)] text-[0.75rem] text-white">{k + 1}</span>
@@ -37,13 +37,13 @@ function Visual({ i }: { i: number }) {
       <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4">
         <div className="space-y-2">
           {["chunk 12 · 0.91", "chunk 47 · 0.88", "table 3 · 0.84"].map((c, k) => (
-            <motion.div key={c} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: k * 0.2 }} className="rounded-md bg-[var(--hero-fg)] px-3 py-2 font-mono text-[0.75rem] text-[var(--hero)]">
+            <motion.div key={c} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: k * 0.12 }} className="rounded-md bg-[var(--hero-fg)] px-3 py-2 font-mono text-[0.75rem] text-[var(--hero)]">
               {c}
             </motion.div>
           ))}
         </div>
         <span className="font-mono text-[var(--hero-fg)]/60">→</span>
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }} className="font-display text-lg leading-snug text-white">
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.45 }} className="font-display text-lg leading-snug text-white">
           "The warranty covers parts for 24 months, see section 4.2."
         </motion.p>
       </div>
@@ -84,21 +84,19 @@ function Visual({ i }: { i: number }) {
 
 export default function Pipeline() {
   const reduce = useReducedMotion();
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { margin: "-20% 0px" });
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
 
+  // Always cycling; clicking a topic jumps to it and the timer restarts from there.
   useEffect(() => {
-    if (!inView || paused || reduce) return;
+    if (reduce) return;
     const id = window.setTimeout(() => setActive((a) => (a + 1) % STAGES.length), STEP_MS);
     return () => window.clearTimeout(id);
-  }, [active, inView, paused, reduce]);
+  }, [active, reduce]);
 
   return (
     <section id="pipeline" className="wrap py-20 md:py-28">
-      <div ref={ref} className="grid gap-10 rounded-[2rem] border border-line bg-surface p-6 sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
-        <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+      <div className="grid gap-10 rounded-[2rem] border border-line bg-surface p-6 sm:p-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+        <div>
           <Reveal>
             <p className="mono-label text-muted">What I work on</p>
           </Reveal>
@@ -127,11 +125,11 @@ export default function Pipeline() {
                       <p className="max-w-md pb-3 pt-1 leading-relaxed text-muted">{s.note}</p>
                       <div className="mb-3 h-[2px] w-full max-w-md overflow-hidden rounded-full bg-line">
                         <motion.div
-                          key={`${i}-${paused}`}
+                          key={i}
                           className="h-full bg-[var(--a1)]"
-                          initial={{ width: "0%" }}
-                          animate={{ width: paused || reduce ? "100%" : "100%" }}
-                          transition={{ duration: paused || reduce ? 0 : STEP_MS / 1000, ease: "linear" }}
+                          initial={{ width: reduce ? "100%" : "0%" }}
+                          animate={{ width: "100%" }}
+                          transition={{ duration: reduce ? 0 : STEP_MS / 1000, ease: "linear" }}
                         />
                       </div>
                     </motion.div>
@@ -156,7 +154,7 @@ export default function Pipeline() {
                 initial={{ opacity: 0, y: 16, filter: "blur(4px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 exit={{ opacity: 0, y: -12, filter: "blur(4px)" }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Visual i={active} />
               </motion.div>

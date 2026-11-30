@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Github, Linkedin } from "lucide-react";
+import { Download, Github, Linkedin } from "lucide-react";
 import { resumeData } from "@/data/resume";
 import ThemeToggle from "./ThemeToggle";
 import Logo from "./Logo";
@@ -63,6 +63,16 @@ export default function Navbar() {
               <Icon className="h-[1.05rem] w-[1.05rem]" />
             </a>
           ))}
+          <a
+            href={resumeData.personal.resumeUrl}
+            download
+            aria-label="Download resume (PDF)"
+            title="Download resume (PDF)"
+            className="mono-label hidden h-10 items-center gap-2 rounded-full border border-[var(--hero-fg)]/15 px-4 text-[var(--hero-fg)] transition-colors hover:bg-[var(--hero-fg)]/10 sm:inline-flex"
+          >
+            <Download className="h-4 w-4" aria-hidden />
+            Resume
+          </a>
           <a
             href="#contact"
             className="mono-label rounded-full bg-[var(--hero-fg)] px-4 py-2.5 text-[var(--hero)] transition-transform hover:scale-[1.03] active:scale-95"

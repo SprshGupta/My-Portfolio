@@ -22,6 +22,7 @@ export const resumeData = {
       "In production these agents handle 500+ concurrent calls and 20,000+ conversations a day, at about 600 ms from the caller finishing to the agent replying.",
     location: "Gurugram, India",
     email: "sparsh2580@gmail.com",
+    resumeUrl: "/Sparsh_Gupta_Resume.pdf",
     social: {
       github: "https://github.com/SprshGupta",
       linkedin: "http://linkedin.com/in/sparsh-gupta-a0bb5b231",

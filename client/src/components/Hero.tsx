@@ -1,4 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { Download } from "lucide-react";
+import { resumeData } from "@/data/resume";
 import { Magnetic } from "./fx";
 import ParticleOrb from "./ParticleOrb";
 
@@ -56,6 +58,15 @@ export default function Hero() {
             <Magnetic>
               <a href="#about" className="mono-label inline-flex rounded-full border border-[var(--hero-fg)]/20 bg-[var(--hero-fg)]/5 px-6 py-3.5 text-[var(--hero-fg)] backdrop-blur transition-colors hover:bg-[var(--hero-fg)]/10">
                 About me
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <a
+                href={resumeData.personal.resumeUrl}
+                download
+                className="mono-label inline-flex items-center gap-2 rounded-full border border-[var(--hero-fg)]/20 bg-[var(--hero-fg)]/5 px-6 py-3.5 text-[var(--hero-fg)] backdrop-blur transition-colors hover:bg-[var(--hero-fg)]/10"
+              >
+                <Download className="h-4 w-4" aria-hidden /> Resume
               </a>
             </Magnetic>
           </motion.div>

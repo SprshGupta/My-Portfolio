@@ -143,7 +143,11 @@ export default function ParticleOrb({ className = "" }: { className?: string }) 
       camera.updateProjectionMatrix();
     };
     resize();
-    const ro = new ResizeObserver(resize);
+    let pending = 0;
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(pending);
+      pending = requestAnimationFrame(resize);
+    });
     ro.observe(el);
 
     // Cursor direction relative to the sphere's centre, in its local space.
@@ -205,6 +209,7 @@ export default function ParticleOrb({ className = "" }: { className?: string }) 
 
     return () => {
       cancelAnimationFrame(raf);
+      cancelAnimationFrame(pending);
       window.removeEventListener("pointermove", onMove);
       ro.disconnect();
       io.disconnect();
